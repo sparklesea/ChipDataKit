@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chipdatakit"
+version = "0.2.0"
+description = "Generate circuit placements and ECO sequences, process netlists, and partition hypergraphs."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+viz = ["matplotlib"]
+gpu = ["torch>=2.1"]
+# PyG 2.8.1 imports torch.jit.script, absent from Torch 2.16.
+pyg = ["torch>=2.1,<2.16", "torch-geometric>=2.5"]
+test = ["pytest", "matplotlib"]
+
+[project.scripts]
+cdk-gen = "layout_generator.cli:main"
+cdk-proc = "data_processor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["layout_generator*", "data_processor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
